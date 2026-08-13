@@ -6,3 +6,5 @@ uploads/
 client/.vite/
 *.db
 *.db-journal
+
+.vercel
