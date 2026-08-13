@@ -1,0 +1,22 @@
+{
+  "name": "frame-in-goa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "description": "Root workspace configuration for Frame in Goa",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "concurrently -n client,server -c cyan,green \"npm run dev --workspace=frame-in-goa-client\" \"npm run dev --workspace=frame-in-goa-server\"",
+    "build": "npm run build --workspace=frame-in-goa-client",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "postinstall": "node server/scripts/generate-prisma.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
